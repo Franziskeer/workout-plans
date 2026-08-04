@@ -9,16 +9,37 @@ Crear una app mínima para trabajar una biblioteca de ejercicios y, más adelant
 - guía visual de ejercicios
 - gamificación básica
 
-## Estado actual
-La versión mínima actual incluye:
-- una pantalla de biblioteca con ejercicios básicos
-- una estructura organizada por componentes, datos y pantallas
-- una base simple para ir ampliando el proyecto sin perder claridad
+## Visión del producto
+La app pretende ser una guía práctica para apoyar la transición desde el movimiento diario y la movilidad hacia una base más sólida de fuerza y preparación para el gimnasio.
 
-## Tecnologías
-- React Native
-- Expo
-- TypeScript
+## Alcance inicial
+La versión actual está enfocada en:
+- mostrar una biblioteca de ejercicios básicos
+- permitir explorar ejercicios por categoría
+- ofrecer información útil por ejercicio: objetivo, enfoque, instrucciones, series, repeticiones, peso inicial y precauciones
+- servir como base de conocimiento para construir planes de ejercicios más adelante
+
+## Funcionalidades ya implementadas
+- Pantalla de biblioteca
+- Filtros por categoría: Todas, Movilidad, Fuerza y Cardio
+- Pantalla de detalle por ejercicio
+- Estructura organizada por componentes, datos y pantallas
+
+## Modelo de datos de ejercicio
+Cada ejercicio incluye:
+- id
+- nombre
+- categoría
+- nivel
+- descripción
+- enfoque
+- objetivo
+- instrucciones
+- series
+- repeticiones
+- peso inicial
+- precaución
+- fuente
 
 ## Estructura del proyecto
 - App.tsx: punto de entrada de la app
@@ -27,9 +48,14 @@ La versión mínima actual incluye:
 - src/screens/: pantallas principales
 - assets/: recursos visuales del proyecto
 
+## Tecnologías
+- React Native
+- Expo
+- TypeScript
+
 ## Siguiente paso recomendado
 Ampliar la biblioteca con:
-1. una pantalla de detalle por ejercicio
-2. imágenes o iconos visuales
-3. categorías más claras
-4. datos más realistas para cada ejercicio
+1. una pantalla de rutina o plan semanal
+2. imágenes o iconos visuales por ejercicio
+3. más ejercicios y progresiones
+4. una capa de datos más rica para planificar sesiones reales
