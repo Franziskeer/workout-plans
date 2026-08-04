@@ -1,5 +1,6 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { LEVEL_COLORS, getExerciseImages, type Exercise } from '../data/exercises';
+import { LEVEL_COLORS, type Exercise } from '../models/exercise';
+import { getExerciseImages } from '../services/exerciseService';
 
 type ExerciseCardProps = {
   exercise: Exercise;
