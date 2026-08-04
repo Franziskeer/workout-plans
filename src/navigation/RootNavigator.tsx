@@ -1,9 +1,12 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ExerciseDetailScreen } from '../screens/ExerciseDetailScreen';
 import { LibraryScreen } from '../screens/LibraryScreen';
 import { PlanDetailScreen } from '../screens/PlanDetailScreen';
 import { PlansScreen } from '../screens/PlansScreen';
+import { colors, fonts, spacing } from '../theme/tokens';
 import type { LibraryStackParamList, PlansStackParamList, RootTabParamList } from './types';
 
 const LibraryStack = createNativeStackNavigator<LibraryStackParamList>();
@@ -30,8 +33,34 @@ function PlansNavigator() {
 }
 
 export function RootNavigator() {
+  const insets = useSafeAreaInsets();
+
   return (
-    <Tab.Navigator screenOptions={{ headerShown: false, tabBarActiveTintColor: '#2563eb', tabBarInactiveTintColor: '#64748b' }}>
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        headerShown: false,
+        tabBarActiveTintColor: colors.action,
+        tabBarInactiveTintColor: colors.textMuted,
+        tabBarStyle: {
+          height: 60 + insets.bottom,
+          paddingTop: spacing.sm,
+          paddingBottom: Math.max(insets.bottom, spacing.sm),
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+        },
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontFamily: fonts.bodyBold,
+        },
+        tabBarIcon: ({ color, size }) => (
+          <Ionicons
+            name={route.name === 'BibliotecaTab' ? 'barbell-outline' : 'calendar-outline'}
+            color={color}
+            size={size}
+          />
+        ),
+      })}
+    >
       <Tab.Screen name="BibliotecaTab" component={LibraryNavigator} options={{ title: 'Biblioteca' }} />
       <Tab.Screen name="PlanesTab" component={PlansNavigator} options={{ title: 'Planes' }} />
     </Tab.Navigator>
