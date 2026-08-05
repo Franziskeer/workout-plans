@@ -1,9 +1,10 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import { Platform, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
-import { LEVEL_COLORS } from '../models/exercise';
+import { Ionicons } from '@expo/vector-icons';
 import type { PlansStackParamList } from '../navigation/types';
 import { getPlan, getPlanDaysWithExercises, getPlanExerciseCount } from '../services/planService';
+import { colors, fonts, LEVEL_COLORS, radii, shadows, spacing } from '../theme/tokens';
 
 type PlanDetailRouteProp = RouteProp<PlansStackParamList, 'PlanDetail'>;
 type PlanDetailNavigationProp = NativeStackNavigationProp<PlansStackParamList, 'PlanDetail'>;
@@ -16,7 +17,7 @@ export function PlanDetailScreen() {
   if (!plan) {
     return (
       <View style={styles.container}>
-        <View style={styles.safeArea}><Pressable style={styles.backButton} onPress={() => navigation.goBack()}><Text style={styles.backText}>← Volver</Text></Pressable></View>
+        <View style={styles.safeArea}><Pressable style={styles.backButton} onPress={() => navigation.goBack()} accessibilityRole="button" accessibilityLabel="Volver"><Ionicons name="arrow-back" size={20} color={colors.ink} /><Text style={styles.backText}>Volver</Text></Pressable></View>
         <Text style={styles.emptyText}>No se encontró el plan.</Text>
       </View>
     );
@@ -29,7 +30,8 @@ export function PlanDetailScreen() {
     <View style={styles.container}>
       <View style={styles.safeArea}>
         <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.backButtonPressed]} onPress={() => navigation.goBack()} accessibilityRole="button">
-          <Text style={styles.backText}>← Volver</Text>
+          <Ionicons name="arrow-back" size={20} color={colors.ink} />
+          <Text style={styles.backText}>Volver</Text>
         </Pressable>
       </View>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -37,7 +39,10 @@ export function PlanDetailScreen() {
           <View style={[styles.levelPill, { backgroundColor: levelColors.background }]}><Text style={[styles.levelText, { color: levelColors.text }]}>{plan.level}</Text></View>
           <Text style={styles.title}>{plan.name}</Text>
           <Text style={styles.description}>{plan.description}</Text>
-          <Text style={styles.summary}>{plan.days.length} {plan.days.length === 1 ? 'día' : 'días'} · {getPlanExerciseCount(plan)} ejercicios</Text>
+          <View style={styles.summaryRow}>
+            <Ionicons name="calendar-outline" size={16} color={colors.support} />
+            <Text style={styles.summary}>{plan.days.length} {plan.days.length === 1 ? 'día' : 'días'} · {getPlanExerciseCount(plan)} ejercicios</Text>
+          </View>
         </View>
 
         {planDays.map((day) => (
@@ -51,7 +56,10 @@ export function PlanDetailScreen() {
                     <Text style={styles.exerciseName}>{exercise.name}</Text>
                     <Text style={styles.exerciseFocus}>{exercise.focus}</Text>
                   </View>
-                  <Text style={styles.exerciseDose}>{planExercise.sets} × {planExercise.reps}</Text>
+                  <View style={styles.exerciseMeta}>
+                    <Text style={styles.exerciseDose}>{planExercise.sets} × {planExercise.reps}</Text>
+                    <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+                  </View>
                 </Pressable>
             ))}
           </View>
@@ -62,27 +70,29 @@ export function PlanDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f8fafc' },
+  container: { flex: 1, backgroundColor: colors.canvas },
   safeArea: { paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight ?? 20 : 0 },
-  backButton: { alignSelf: 'flex-start', paddingHorizontal: 20, paddingTop: 8, paddingBottom: 8 },
+  backButton: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: spacing.xs, minHeight: 44, paddingHorizontal: spacing.xl },
   backButtonPressed: { opacity: 0.7 },
-  backText: { fontSize: 16, color: '#2563eb', fontWeight: '700' },
-  content: { paddingHorizontal: 20, paddingBottom: 28 },
-  header: { backgroundColor: '#ffffff', borderRadius: 8, padding: 20, borderWidth: 1, borderColor: '#e2e8f0' },
-  levelPill: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
-  levelText: { fontSize: 12, fontWeight: '700' },
-  title: { marginTop: 12, fontSize: 24, fontWeight: '800', color: '#0f172a', letterSpacing: -0.3 },
-  description: { marginTop: 8, fontSize: 14, color: '#475569', lineHeight: 20 },
-  summary: { marginTop: 12, fontSize: 13, fontWeight: '700', color: '#2563eb' },
-  daySection: { marginTop: 12, backgroundColor: '#ffffff', borderRadius: 8, padding: 16, borderWidth: 1, borderColor: '#e2e8f0' },
-  dayName: { fontSize: 18, fontWeight: '800', color: '#0f172a' },
-  dayFocus: { marginTop: 2, marginBottom: 10, fontSize: 13, color: '#64748b' },
-  exerciseRow: { flexDirection: 'row', alignItems: 'center', gap: 10, borderTopWidth: 1, borderTopColor: '#e2e8f0', paddingVertical: 12 },
+  backText: { fontSize: 14, fontFamily: fonts.bodyBold, color: colors.ink },
+  content: { paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl },
+  header: { backgroundColor: colors.surface, borderRadius: radii.medium, padding: spacing.xl, borderWidth: 1, borderColor: colors.border, ...shadows.card },
+  levelPill: { alignSelf: 'flex-start', borderRadius: radii.round, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs },
+  levelText: { fontSize: 12, fontFamily: fonts.bodyBold },
+  title: { marginTop: spacing.md, fontSize: 24, fontFamily: fonts.displayBold, color: colors.ink, lineHeight: 30 },
+  description: { marginTop: spacing.sm, fontSize: 14, fontFamily: fonts.body, color: colors.text, lineHeight: 20 },
+  summaryRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: spacing.lg },
+  summary: { fontSize: 13, fontFamily: fonts.bodyBold, color: colors.support },
+  daySection: { marginTop: spacing.md, backgroundColor: colors.surface, borderRadius: radii.medium, padding: spacing.lg, borderWidth: 1, borderColor: colors.border },
+  dayName: { fontSize: 18, fontFamily: fonts.bodyBold, color: colors.ink },
+  dayFocus: { marginTop: 2, marginBottom: spacing.sm, fontSize: 13, fontFamily: fonts.body, color: colors.textMuted },
+  exerciseRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, borderTopWidth: 1, borderTopColor: colors.border, paddingVertical: spacing.md },
   exerciseRowPressed: { opacity: 0.65 },
-  exerciseIndex: { width: 22, height: 22, borderRadius: 11, overflow: 'hidden', textAlign: 'center', textAlignVertical: 'center', backgroundColor: '#dbeafe', color: '#1d4ed8', fontSize: 11, fontWeight: '800' },
+  exerciseIndex: { width: 24, height: 24, borderRadius: radii.round, overflow: 'hidden', textAlign: 'center', textAlignVertical: 'center', backgroundColor: colors.actionSoft, color: colors.actionPressed, fontSize: 11, fontFamily: fonts.bodyExtraBold },
   exerciseInfo: { flex: 1 },
-  exerciseName: { fontSize: 14, color: '#0f172a', fontWeight: '700' },
-  exerciseFocus: { marginTop: 2, fontSize: 12, color: '#64748b' },
-  exerciseDose: { maxWidth: 76, fontSize: 12, fontWeight: '700', color: '#2563eb', textAlign: 'right' },
-  emptyText: { margin: 20, fontSize: 14, color: '#64748b' },
+  exerciseName: { fontSize: 14, color: colors.ink, fontFamily: fonts.bodyBold },
+  exerciseFocus: { marginTop: 2, fontSize: 12, fontFamily: fonts.body, color: colors.textMuted },
+  exerciseMeta: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  exerciseDose: { maxWidth: 76, fontSize: 12, fontFamily: fonts.bodyBold, color: colors.support, textAlign: 'right' },
+  emptyText: { margin: spacing.xl, fontSize: 14, fontFamily: fonts.body, color: colors.textMuted },
 });

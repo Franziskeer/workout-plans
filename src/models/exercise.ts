@@ -25,9 +25,3 @@ export type Exercise = {
   caution: string;
   source: string;
 };
-
-export const LEVEL_COLORS: Record<ExerciseLevel, { background: string; text: string }> = {
-  Principiante: { background: '#dcfce7', text: '#15803d' },
-  Intermedio: { background: '#fef3c7', text: '#b45309' },
-  Avanzado: { background: '#fee2e2', text: '#b91c1c' },
-};

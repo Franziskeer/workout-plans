@@ -2,9 +2,10 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import { useState } from 'react';
 import { Image, Linking, Platform, ScrollView, StyleSheet, Text, View, Pressable, StatusBar } from 'react-native';
-import { LEVEL_COLORS } from '../models/exercise';
+import { Ionicons } from '@expo/vector-icons';
 import type { LibraryStackParamList, PlansStackParamList } from '../navigation/types';
 import { EXERCISE_MEDIA_CREDIT, getExerciseImages, getExercises } from '../services/exerciseService';
+import { colors, fonts, LEVEL_COLORS, radii, shadows, spacing } from '../theme/tokens';
 
 type ExerciseDetailRouteProp =
   | RouteProp<LibraryStackParamList, 'ExerciseDetail'>
@@ -48,8 +49,10 @@ export function ExerciseDetailScreen() {
             style={({ pressed }) => [styles.backButton, pressed && styles.backButtonPressed]}
             onPress={() => navigation.goBack()}
             accessibilityRole="button"
+            accessibilityLabel="Volver"
           >
-            <Text style={styles.backText}>← Volver</Text>
+            <Ionicons name="arrow-back" size={20} color={colors.ink} />
+            <Text style={styles.backText}>Volver</Text>
           </Pressable>
         </View>
         <Text style={styles.sourceText}>No se encontró el ejercicio.</Text>
@@ -67,8 +70,10 @@ export function ExerciseDetailScreen() {
           style={({ pressed }) => [styles.backButton, pressed && styles.backButtonPressed]}
           onPress={() => navigation.goBack()}
           accessibilityRole="button"
+          accessibilityLabel="Volver"
         >
-          <Text style={styles.backText}>← Volver</Text>
+          <Ionicons name="arrow-back" size={20} color={colors.ink} />
+          <Text style={styles.backText}>Volver</Text>
         </Pressable>
       </View>
 
@@ -97,8 +102,9 @@ export function ExerciseDetailScreen() {
             <MediaImage uri={startImage} label="Posición inicial" />
             <MediaImage uri={endImage} label="Posición final" />
           </View>
-          <Pressable onPress={() => Linking.openURL('https://github.com/yuhonas/free-exercise-db')}>
-            <Text style={styles.mediaCredit}>{EXERCISE_MEDIA_CREDIT} · ver fuente</Text>
+          <Pressable style={styles.mediaCreditButton} onPress={() => Linking.openURL('https://github.com/yuhonas/free-exercise-db')} accessibilityRole="link" accessibilityLabel="Abrir fuente de las imágenes">
+            <Text style={styles.mediaCredit}>{EXERCISE_MEDIA_CREDIT}</Text>
+            <Ionicons name="open-outline" size={14} color={colors.action} />
           </Pressable>
         </View>
 
@@ -143,7 +149,10 @@ export function ExerciseDetailScreen() {
         </View>
 
         <View style={[styles.section, styles.cautionSection]}>
-          <Text style={styles.cautionTitle}>⚠️ Precauciones</Text>
+          <View style={styles.cautionTitleRow}>
+            <Ionicons name="alert-circle-outline" size={19} color={colors.warning} />
+            <Text style={styles.cautionTitle}>Precauciones</Text>
+          </View>
           <Text style={styles.cautionText}>{exercise.caution}</Text>
         </View>
 
@@ -156,175 +165,184 @@ export function ExerciseDetailScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: colors.canvas,
   },
   backButton: {
-    paddingHorizontal: 20,
-    paddingTop: 8,
-    paddingBottom: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: spacing.xs,
+    minHeight: 44,
+    paddingHorizontal: spacing.xl,
   },
   backText: {
-    fontSize: 16,
-    color: '#2563eb',
-    fontWeight: '700',
+    fontSize: 14,
+    fontFamily: fonts.bodyBold,
+    color: colors.ink,
   },
   safeArea: {
     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight ?? 20 : 0,
   },
   content: {
-    paddingHorizontal: 20,
-    paddingBottom: 28,
+    paddingHorizontal: spacing.xl,
+    paddingBottom: spacing.xxl,
   },
   headerCard: {
-    backgroundColor: '#ffffff',
-    borderRadius: 18,
-    padding: 20,
-    marginBottom: 12,
+    backgroundColor: colors.surface,
+    borderRadius: radii.medium,
+    padding: spacing.xl,
+    marginBottom: spacing.md,
     borderWidth: 1,
-    borderColor: '#e2e8f0',
-    shadowColor: '#94a3b8',
-    shadowOpacity: 0.12,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 2,
+    borderColor: colors.border,
+    ...shadows.card,
   },
   title: {
     fontSize: 24,
-    fontWeight: '800',
-    color: '#0f172a',
-    letterSpacing: -0.3,
+    fontFamily: fonts.displayBold,
+    color: colors.ink,
+    lineHeight: 30,
   },
   badgeRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
-    marginTop: 10,
+    gap: spacing.xs,
+    marginTop: spacing.md,
   },
   badgePill: {
-    borderRadius: 999,
-    paddingHorizontal: 12,
-    paddingVertical: 5,
+    borderRadius: radii.round,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
   },
   badgePillText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontFamily: fonts.bodyBold,
   },
   categoryPill: {
-    backgroundColor: '#dbeafe',
+    backgroundColor: colors.actionSoft,
   },
   categoryPillText: {
     fontSize: 12,
-    fontWeight: '700',
-    color: '#1d4ed8',
+    fontFamily: fonts.bodyBold,
+    color: colors.actionPressed,
   },
   equipmentPill: {
-    backgroundColor: '#e2e8f0',
+    backgroundColor: colors.surfaceMuted,
   },
   equipmentPillText: {
     fontSize: 12,
-    fontWeight: '700',
-    color: '#334155',
+    fontFamily: fonts.bodyBold,
+    color: colors.text,
   },
   description: {
-    marginTop: 12,
+    marginTop: spacing.md,
     fontSize: 14,
-    color: '#475569',
+    fontFamily: fonts.body,
+    color: colors.text,
     lineHeight: 20,
   },
   section: {
-    backgroundColor: '#ffffff',
-    borderRadius: 18,
-    padding: 16,
-    marginTop: 12,
+    backgroundColor: colors.surface,
+    borderRadius: radii.medium,
+    padding: spacing.lg,
+    marginTop: spacing.md,
     borderWidth: 1,
-    borderColor: '#e2e8f0',
+    borderColor: colors.border,
   },
   sectionTitle: {
     fontSize: 16,
-    fontWeight: '700',
-    color: '#0f172a',
-    marginBottom: 6,
+    fontFamily: fonts.bodyBold,
+    color: colors.ink,
+    marginBottom: spacing.xs,
   },
   sectionText: {
     fontSize: 14,
-    color: '#475569',
+    fontFamily: fonts.body,
+    color: colors.text,
     lineHeight: 20,
   },
   instructionRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: 10,
-    marginTop: 10,
+    gap: spacing.sm,
+    marginTop: spacing.sm,
   },
   instructionIndex: {
     width: 22,
     height: 22,
-    borderRadius: 11,
-    backgroundColor: '#2563eb',
+    borderRadius: radii.round,
+    backgroundColor: colors.action,
     alignItems: 'center',
     justifyContent: 'center',
   },
   instructionIndexText: {
     fontSize: 11,
-    fontWeight: '800',
-    color: '#ffffff',
+    fontFamily: fonts.bodyExtraBold,
+    color: colors.white,
   },
   instructionText: {
     flex: 1,
     fontSize: 14,
-    color: '#475569',
+    fontFamily: fonts.body,
+    color: colors.text,
     lineHeight: 20,
   },
   statsRow: {
     flexDirection: 'row',
-    gap: 8,
+    gap: spacing.sm,
   },
   statBox: {
     flex: 1,
-    backgroundColor: '#f1f5f9',
-    borderRadius: 12,
-    paddingVertical: 10,
+    backgroundColor: colors.surfaceMuted,
+    borderRadius: radii.medium,
+    paddingVertical: spacing.sm,
     paddingHorizontal: 6,
     alignItems: 'center',
   },
   statLabel: {
     fontSize: 10,
-    fontWeight: '700',
-    color: '#64748b',
+    fontFamily: fonts.bodyBold,
+    color: colors.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.3,
     marginBottom: 4,
   },
   statValue: {
     fontSize: 13,
-    fontWeight: '700',
-    color: '#0f172a',
+    fontFamily: fonts.bodyBold,
+    color: colors.ink,
     textAlign: 'center',
   },
   cautionSection: {
-    backgroundColor: '#fffbeb',
-    borderColor: '#fde68a',
+    backgroundColor: colors.warningSoft,
+    borderColor: colors.warning,
+  },
+  cautionTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
   },
   cautionTitle: {
     fontSize: 16,
-    fontWeight: '700',
-    color: '#92400e',
-    marginBottom: 6,
+    fontFamily: fonts.bodyBold,
+    color: colors.warning,
+    marginBottom: spacing.xs,
   },
   cautionText: {
     fontSize: 14,
-    color: '#92400e',
+    fontFamily: fonts.body,
+    color: colors.warning,
     lineHeight: 20,
   },
   sourceText: {
-    marginTop: 14,
+    marginTop: spacing.md,
     fontSize: 12,
-    color: '#94a3b8',
+    fontFamily: fonts.body,
+    color: colors.textMuted,
     textAlign: 'center',
   },
   mediaRow: {
     flexDirection: 'row',
-    gap: 10,
+    gap: spacing.sm,
   },
   mediaItem: {
     flex: 1,
@@ -332,30 +350,39 @@ const styles = StyleSheet.create({
   mediaImage: {
     width: '100%',
     height: 150,
-    borderRadius: 12,
-    backgroundColor: '#e2e8f0',
+    borderRadius: radii.medium,
+    backgroundColor: colors.surfaceMuted,
   },
   mediaImageFallback: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 8,
+    paddingHorizontal: spacing.sm,
   },
   mediaFallbackText: {
     fontSize: 12,
-    color: '#94a3b8',
+    fontFamily: fonts.body,
+    color: colors.textMuted,
     textAlign: 'center',
   },
   mediaCaption: {
-    marginTop: 6,
+    marginTop: spacing.xs,
     fontSize: 12,
-    color: '#64748b',
+    fontFamily: fonts.body,
+    color: colors.textMuted,
     textAlign: 'center',
   },
+  mediaCreditButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: spacing.xs,
+    marginTop: spacing.md,
+    minHeight: 32,
+  },
   mediaCredit: {
-    marginTop: 12,
     fontSize: 12,
-    color: '#2563eb',
-    fontWeight: '600',
+    fontFamily: fonts.bodyBold,
+    color: colors.action,
   },
   backButtonPressed: {
     opacity: 0.7,
