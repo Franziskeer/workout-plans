@@ -25,29 +25,6 @@ La versión actual está enfocada en:
 - Pantalla de detalle por ejercicio
 - Estructura organizada por componentes, datos y pantallas
 
-## Modelo de datos de ejercicio
-Cada ejercicio incluye:
-- id
-- nombre
-- categoría
-- nivel
-- descripción
-- enfoque
-- objetivo
-- instrucciones
-- series
-- repeticiones
-- peso inicial
-- precaución
-- fuente
-
-## Estructura del proyecto
-- App.tsx: punto de entrada de la app
-- src/components/: componentes reutilizables
-- src/data/: datos estáticos del proyecto
-- src/screens/: pantallas principales
-- assets/: recursos visuales del proyecto
-
 ## Tecnologías
 - React Native
 - Expo
