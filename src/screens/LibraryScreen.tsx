@@ -3,15 +3,17 @@ import { useNavigation } from '@react-navigation/native';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { ExerciseCard } from '../components/ExerciseCard';
-import { exercises, type ExerciseCategory } from '../data/exercises';
-import type { RootStackParamList } from '../navigation/types';
+import type { ExerciseCategory } from '../models/exercise';
+import type { LibraryStackParamList } from '../navigation/types';
+import { getExercises } from '../services/exerciseService';
 
+const exercises = getExercises();
 const categories: Array<'Todas' | ExerciseCategory> = [
   'Todas',
   ...Array.from(new Set(exercises.map((exercise) => exercise.category))).sort(),
 ];
 
-type LibraryScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'Library'>;
+type LibraryScreenNavigationProp = NativeStackNavigationProp<LibraryStackParamList, 'Library'>;
 
 export function LibraryScreen() {
   const navigation = useNavigation<LibraryScreenNavigationProp>();

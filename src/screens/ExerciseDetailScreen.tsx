@@ -2,11 +2,16 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import { useState } from 'react';
 import { Image, Linking, Platform, ScrollView, StyleSheet, Text, View, Pressable, StatusBar } from 'react-native';
-import { EXERCISE_MEDIA_CREDIT, LEVEL_COLORS, exercises, getExerciseImages } from '../data/exercises';
-import type { RootStackParamList } from '../navigation/types';
+import { LEVEL_COLORS } from '../models/exercise';
+import type { LibraryStackParamList, PlansStackParamList } from '../navigation/types';
+import { EXERCISE_MEDIA_CREDIT, getExerciseImages, getExercises } from '../services/exerciseService';
 
-type ExerciseDetailRouteProp = RouteProp<RootStackParamList, 'ExerciseDetail'>;
-type ExerciseDetailNavigationProp = NativeStackNavigationProp<RootStackParamList, 'ExerciseDetail'>;
+type ExerciseDetailRouteProp =
+  | RouteProp<LibraryStackParamList, 'ExerciseDetail'>
+  | RouteProp<PlansStackParamList, 'ExerciseDetail'>;
+type ExerciseDetailNavigationProp =
+  | NativeStackNavigationProp<LibraryStackParamList, 'ExerciseDetail'>
+  | NativeStackNavigationProp<PlansStackParamList, 'ExerciseDetail'>;
 
 function MediaImage({ uri, label }: { uri: string; label: string }) {
   const [failed, setFailed] = useState(false);
@@ -33,7 +38,7 @@ function MediaImage({ uri, label }: { uri: string; label: string }) {
 export function ExerciseDetailScreen() {
   const navigation = useNavigation<ExerciseDetailNavigationProp>();
   const route = useRoute<ExerciseDetailRouteProp>();
-  const exercise = exercises.find((item) => item.id === route.params.exerciseId);
+  const exercise = getExercises().find((item) => item.id === route.params.exerciseId);
 
   if (!exercise) {
     return (

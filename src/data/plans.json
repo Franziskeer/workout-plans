@@ -1,0 +1,167 @@
+[
+    {
+        "id": "fuerza-full-body-principiante",
+        "name": "Fuerza full body para empezar",
+        "description": "Tres días por semana trabajando todo el cuerpo con ejercicios de peso corporal.",
+        "level": "Principiante",
+        "days": [
+            {
+                "name": "Día 1",
+                "focus": "Tren inferior",
+                "exercises": [
+                    {
+                        "exerciseId": "Bodyweight_Squat",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "Butt_Lift_Bridge",
+                        "sets": "3",
+                        "reps": "15"
+                    },
+                    {
+                        "exerciseId": "Bodyweight_Walking_Lunge",
+                        "sets": "2",
+                        "reps": "10 por pierna"
+                    }
+                ]
+            },
+            {
+                "name": "Día 2",
+                "focus": "Tren superior y core",
+                "exercises": [
+                    {
+                        "exerciseId": "Pushups",
+                        "sets": "3",
+                        "reps": "10"
+                    },
+                    {
+                        "exerciseId": "Bodyweight_Mid_Row",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "Plank",
+                        "sets": "3",
+                        "reps": "30 seg"
+                    }
+                ]
+            },
+            {
+                "name": "Día 3",
+                "focus": "Full body",
+                "exercises": [
+                    {
+                        "exerciseId": "Bodyweight_Squat",
+                        "sets": "3",
+                        "reps": "15"
+                    },
+                    {
+                        "exerciseId": "Pushups",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "Crunches",
+                        "sets": "3",
+                        "reps": "15"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "cardio-para-empezar",
+        "name": "Cardio para empezar",
+        "description": "Dos días de cardio de baja/media intensidad, sin equipo, para ganar resistencia.",
+        "level": "Principiante",
+        "days": [
+            {
+                "name": "Día 1",
+                "focus": "Resistencia general",
+                "exercises": [
+                    {
+                        "exerciseId": "Walking_Treadmill",
+                        "sets": "1",
+                        "reps": "15 min"
+                    },
+                    {
+                        "exerciseId": "Star_Jump",
+                        "sets": "3",
+                        "reps": "20"
+                    },
+                    {
+                        "exerciseId": "Mountain_Climbers",
+                        "sets": "3",
+                        "reps": "20"
+                    }
+                ]
+            },
+            {
+                "name": "Día 2",
+                "focus": "Circuito corto",
+                "exercises": [
+                    {
+                        "exerciseId": "Rope_Jumping",
+                        "sets": "3",
+                        "reps": "1 min"
+                    },
+                    {
+                        "exerciseId": "Bicycling",
+                        "sets": "1",
+                        "reps": "10 min"
+                    },
+                    {
+                        "exerciseId": "Groiners",
+                        "sets": "3",
+                        "reps": "12"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "movilidad-diaria",
+        "name": "Movilidad diaria",
+        "description": "Una rutina corta de movilidad y estiramientos para hacer todos los días.",
+        "level": "Principiante",
+        "days": [
+            {
+                "name": "Rutina única",
+                "focus": "Movilidad general",
+                "exercises": [
+                    {
+                        "exerciseId": "Shoulder_Circles",
+                        "sets": "2",
+                        "reps": "10"
+                    },
+                    {
+                        "exerciseId": "Arm_Circles",
+                        "sets": "2",
+                        "reps": "10"
+                    },
+                    {
+                        "exerciseId": "Ankle_Circles",
+                        "sets": "2",
+                        "reps": "10 por lado"
+                    },
+                    {
+                        "exerciseId": "Cat_Stretch",
+                        "sets": "2",
+                        "reps": "30 seg"
+                    },
+                    {
+                        "exerciseId": "All_Fours_Quad_Stretch",
+                        "sets": "2",
+                        "reps": "30 seg por lado"
+                    },
+                    {
+                        "exerciseId": "Calf_Stretch_Hands_Against_Wall",
+                        "sets": "2",
+                        "reps": "30 seg por lado"
+                    }
+                ]
+            }
+        ]
+    }
+]
