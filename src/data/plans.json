@@ -163,5 +163,248 @@
                 ]
             }
         ]
+    },
+    {
+        "id": "caminata-principiante",
+        "name": "Caminar para empezar",
+        "description": "Un plan progresivo de 3 días para salir a andar, aumentando poco a poco la duración.",
+        "level": "Principiante",
+        "days": [
+            {
+                "name": "Día 1",
+                "focus": "Primeros pasos",
+                "exercises": [
+                    {
+                        "exerciseId": "Ankle_Circles",
+                        "sets": "2",
+                        "reps": "10 por lado"
+                    },
+                    {
+                        "exerciseId": "Walking_Treadmill",
+                        "sets": "1",
+                        "reps": "15-20 min al aire libre, paso suave"
+                    },
+                    {
+                        "exerciseId": "Standing_Hamstring_and_Calf_Stretch",
+                        "sets": "2",
+                        "reps": "20 seg por lado"
+                    }
+                ]
+            },
+            {
+                "name": "Día 2",
+                "focus": "Ritmo constante",
+                "exercises": [
+                    {
+                        "exerciseId": "Ankle_Circles",
+                        "sets": "2",
+                        "reps": "10 por lado"
+                    },
+                    {
+                        "exerciseId": "Walking_Treadmill",
+                        "sets": "1",
+                        "reps": "20-25 min a paso ligero"
+                    },
+                    {
+                        "exerciseId": "Standing_Gastrocnemius_Calf_Stretch",
+                        "sets": "2",
+                        "reps": "20 seg por lado"
+                    }
+                ]
+            },
+            {
+                "name": "Día 3",
+                "focus": "Caminata larga y core suave",
+                "exercises": [
+                    {
+                        "exerciseId": "Walking_Treadmill",
+                        "sets": "1",
+                        "reps": "30 min a paso ligero"
+                    },
+                    {
+                        "exerciseId": "Plank",
+                        "sets": "2",
+                        "reps": "20 seg"
+                    },
+                    {
+                        "exerciseId": "Dead_Bug",
+                        "sets": "2",
+                        "reps": "10 por lado"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "casa-principiante",
+        "name": "Entrenar en casa para empezar",
+        "description": "Circuito de 3 días con peso corporal, sin equipo, pensado para hacer en casa.",
+        "level": "Principiante",
+        "days": [
+            {
+                "name": "Día 1",
+                "focus": "Circuito full body A",
+                "exercises": [
+                    {
+                        "exerciseId": "Bodyweight_Squat",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "Incline_Push-Up",
+                        "sets": "3",
+                        "reps": "10"
+                    },
+                    {
+                        "exerciseId": "Butt_Lift_Bridge",
+                        "sets": "3",
+                        "reps": "15"
+                    },
+                    {
+                        "exerciseId": "Plank",
+                        "sets": "3",
+                        "reps": "20 seg"
+                    }
+                ]
+            },
+            {
+                "name": "Día 2",
+                "focus": "Circuito full body B",
+                "exercises": [
+                    {
+                        "exerciseId": "Bodyweight_Walking_Lunge",
+                        "sets": "2",
+                        "reps": "10 por pierna"
+                    },
+                    {
+                        "exerciseId": "Bodyweight_Mid_Row",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "Dead_Bug",
+                        "sets": "3",
+                        "reps": "10 por lado"
+                    },
+                    {
+                        "exerciseId": "Star_Jump",
+                        "sets": "3",
+                        "reps": "15"
+                    }
+                ]
+            },
+            {
+                "name": "Día 3",
+                "focus": "Circuito full body C",
+                "exercises": [
+                    {
+                        "exerciseId": "Bodyweight_Squat",
+                        "sets": "3",
+                        "reps": "15"
+                    },
+                    {
+                        "exerciseId": "Mountain_Climbers",
+                        "sets": "3",
+                        "reps": "20"
+                    },
+                    {
+                        "exerciseId": "Superman",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "Reverse_Crunch",
+                        "sets": "3",
+                        "reps": "12"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gimnasio-principiante",
+        "name": "Gimnasio para empezar",
+        "description": "Rutina de 3 días en el gimnasio dividida en piernas, empuje y tirón, usando máquinas y cables.",
+        "level": "Principiante",
+        "days": [
+            {
+                "name": "Día 1",
+                "focus": "Piernas",
+                "exercises": [
+                    {
+                        "exerciseId": "Leg_Press",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "Leg_Extensions",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "Seated_Leg_Curl",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "Standing_Calf_Raises",
+                        "sets": "3",
+                        "reps": "15"
+                    }
+                ]
+            },
+            {
+                "name": "Día 2",
+                "focus": "Empuje: pecho, hombro y tríceps",
+                "exercises": [
+                    {
+                        "exerciseId": "Dumbbell_Bench_Press",
+                        "sets": "3",
+                        "reps": "10"
+                    },
+                    {
+                        "exerciseId": "Cable_Chest_Press",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "Cable_Shoulder_Press",
+                        "sets": "3",
+                        "reps": "10"
+                    },
+                    {
+                        "exerciseId": "Triceps_Pushdown",
+                        "sets": "3",
+                        "reps": "12"
+                    }
+                ]
+            },
+            {
+                "name": "Día 3",
+                "focus": "Tirón: espalda, bíceps y core",
+                "exercises": [
+                    {
+                        "exerciseId": "Wide-Grip_Lat_Pulldown",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "Seated_Cable_Rows",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "Machine_Bicep_Curl",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "Cable_Crunch",
+                        "sets": "3",
+                        "reps": "15"
+                    }
+                ]
+            }
+        ]
     }
 ]

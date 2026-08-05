@@ -18,13 +18,19 @@
       },
       "predictiveBackGestureEnabled": false,
       "statusBarColor": "#f8fafc",
-      "statusBarStyle": "dark-content"
+      "statusBarStyle": "dark-content",
+      "package": "com.franzisker.fitness"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "1bf98bbc-63e9-4d0f-93ff-2222fdcd6ee6"
+      }
+    }
   }
 }
