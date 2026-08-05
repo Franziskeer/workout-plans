@@ -53,6 +53,13 @@ Cada ejercicio incluye:
 - Expo
 - TypeScript
 
+## Créditos de la biblioteca de ejercicios
+Esta app usa datos de ejercicios procedentes de Free Exercise DB, una base pública y gratuita de ejercicios.
+
+- Fuente: https://github.com/yuhonas/free-exercise-db
+- Licencia: Unlicense (dominio público)
+- Los datos se adaptaron para esta app y se tradujeron al español para el contenido mostrado.
+
 ## Siguiente paso recomendado
 Ampliar la biblioteca con:
 1. una pantalla de rutina o plan semanal
