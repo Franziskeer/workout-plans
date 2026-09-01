@@ -22,8 +22,10 @@ Este repositorio es una app móvil de aprendizaje con React Native y Expo.
 - Usa tipos explícitos en props y datos para que el código sea más claro.
 
 ## Recomendación de arquitectura
-- Mantén la separación actual en: componentes, datos y pantallas.
-- Si la app crece, añade carpetas específicas para hooks, utils y navegación, pero sin complicar la estructura inicial.
+- Organiza el código por **features** en `src/features/` (exercises, library, plans).
+- El shell de la app (navegación, providers globales) vive en `src/app/`.
+- Tema y utilidades transversales en `src/shared/`.
+- Cada feature expone su API pública con un `index.ts`; las features de UI (`library`, `plans`) dependen de `exercises`, no al revés.
 - Prioriza una base simple y fácil de entender sobre una arquitectura excesiva.
 
 ## Compilacion local de Android
