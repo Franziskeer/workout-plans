@@ -1,5 +1,5 @@
-import plansData from '../data/plans.json';
-import type { Plan } from '../models/plan';
+import plansData from '../../data/plans.json';
+import type { Plan } from '../../models/plan';
 
 // Esta capa conoce cómo están almacenados los planes. Si más adelante se usa
 // AsyncStorage o una API, el resto de la app seguirá usando estas funciones.

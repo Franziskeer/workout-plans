@@ -3,7 +3,8 @@ import { useNavigation, useRoute, type RouteProp } from '@react-navigation/nativ
 import { Platform, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { PlansStackParamList } from '../navigation/types';
-import { getPlan, getPlanDaysWithExercises, getPlanExerciseCount } from '../services/planService';
+import { usePlanCatalog } from '../hooks/usePlanCatalog';
+import { getPlan, getPlanDaysWithExercises, getPlanExerciseCount } from '../repositories/plans';
 import { colors, fonts, LEVEL_COLORS, radii, shadows, spacing } from '../theme/tokens';
 
 type PlanDetailRouteProp = RouteProp<PlansStackParamList, 'PlanDetail'>;
@@ -13,6 +14,7 @@ export function PlanDetailScreen() {
   const navigation = useNavigation<PlanDetailNavigationProp>();
   const route = useRoute<PlanDetailRouteProp>();
   const plan = getPlan(route.params.planId);
+  const { exercises: planCatalogExercises } = usePlanCatalog();
 
   if (!plan) {
     return (
@@ -24,7 +26,7 @@ export function PlanDetailScreen() {
   }
 
   const levelColors = LEVEL_COLORS[plan.level];
-  const planDays = getPlanDaysWithExercises(plan);
+  const planDays = getPlanDaysWithExercises(plan, planCatalogExercises);
 
   return (
     <View style={styles.container}>

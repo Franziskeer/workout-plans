@@ -31,7 +31,12 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+
+# downloaded source dumps
+scripts/exercises-dataset-raw.json
+scripts/exercises-dataset-dump.json
 
 # typescript
 *.tsbuildinfo

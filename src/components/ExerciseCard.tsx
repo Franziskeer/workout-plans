@@ -1,7 +1,7 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { Exercise } from '../models/exercise';
-import { getExerciseImages } from '../services/exerciseService';
+import { getExerciseThumbnail } from '../services/exerciseMedia';
 import { colors, fonts, LEVEL_COLORS, radii, shadows, spacing } from '../theme/tokens';
 
 type ExerciseCardProps = {
@@ -19,7 +19,7 @@ export function ExerciseCard({ exercise, onPress }: ExerciseCardProps) {
       accessibilityLabel={`Abrir ejercicio: ${exercise.name}`}
       onPress={onPress}
     >
-      <Image source={{ uri: getExerciseImages(exercise.id)[0] }} style={styles.thumbnail} resizeMode="cover" />
+      <Image source={{ uri: getExerciseThumbnail(exercise) }} style={styles.thumbnail} resizeMode="cover" />
 
       <View style={styles.content}>
         <View style={styles.topRow}>

@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { Image, Linking, Platform, ScrollView, StyleSheet, Text, View, Pressable, StatusBar } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { LibraryStackParamList, PlansStackParamList } from '../navigation/types';
-import { EXERCISE_MEDIA_CREDIT, getExerciseImages, getExercises } from '../services/exerciseService';
+import { useExercise } from '../hooks/useExercise';
+import { getExerciseMedia } from '../services/exerciseMedia';
 import { colors, fonts, LEVEL_COLORS, radii, shadows, spacing } from '../theme/tokens';
 
 type ExerciseDetailRouteProp =
@@ -14,20 +15,21 @@ type ExerciseDetailNavigationProp =
   | NativeStackNavigationProp<LibraryStackParamList, 'ExerciseDetail'>
   | NativeStackNavigationProp<PlansStackParamList, 'ExerciseDetail'>;
 
-function MediaImage({ uri, label }: { uri: string; label: string }) {
+function MediaImage({ uri, label, large }: { uri: string; label: string; large?: boolean }) {
   const [failed, setFailed] = useState(false);
+  const imageStyle = [styles.mediaImage, large && styles.mediaImageLarge];
 
   return (
     <View style={styles.mediaItem}>
       {failed ? (
-        <View style={[styles.mediaImage, styles.mediaImageFallback]}>
+        <View style={[imageStyle, styles.mediaImageFallback]}>
           <Text style={styles.mediaFallbackText}>Imagen no disponible</Text>
         </View>
       ) : (
         <Image
           source={{ uri }}
-          style={styles.mediaImage}
-          resizeMode="cover"
+          style={imageStyle}
+          resizeMode={large ? 'contain' : 'cover'}
           onError={() => setFailed(true)}
         />
       )}
@@ -39,7 +41,7 @@ function MediaImage({ uri, label }: { uri: string; label: string }) {
 export function ExerciseDetailScreen() {
   const navigation = useNavigation<ExerciseDetailNavigationProp>();
   const route = useRoute<ExerciseDetailRouteProp>();
-  const exercise = getExercises().find((item) => item.id === route.params.exerciseId);
+  const exercise = useExercise(route.params.exerciseId);
 
   if (!exercise) {
     return (
@@ -61,7 +63,7 @@ export function ExerciseDetailScreen() {
   }
 
   const levelColors = LEVEL_COLORS[exercise.level];
-  const [startImage, endImage] = getExerciseImages(exercise.id);
+  const media = getExerciseMedia(exercise);
 
   return (
     <View style={styles.container}>
@@ -99,11 +101,12 @@ export function ExerciseDetailScreen() {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Cómo se ve</Text>
           <View style={styles.mediaRow}>
-            <MediaImage uri={startImage} label="Posición inicial" />
-            <MediaImage uri={endImage} label="Posición final" />
+            {media.items.map((item) => (
+              <MediaImage key={item.uri} uri={item.uri} label={item.label} large={media.items.length === 1} />
+            ))}
           </View>
-          <Pressable style={styles.mediaCreditButton} onPress={() => Linking.openURL('https://github.com/yuhonas/free-exercise-db')} accessibilityRole="link" accessibilityLabel="Abrir fuente de las imágenes">
-            <Text style={styles.mediaCredit}>{EXERCISE_MEDIA_CREDIT}</Text>
+          <Pressable style={styles.mediaCreditButton} onPress={() => Linking.openURL(media.creditUrl)} accessibilityRole="link" accessibilityLabel="Abrir fuente de las imágenes">
+            <Text style={styles.mediaCredit}>{media.credit}</Text>
             <Ionicons name="open-outline" size={14} color={colors.action} />
           </Pressable>
         </View>
@@ -352,6 +355,9 @@ const styles = StyleSheet.create({
     height: 150,
     borderRadius: radii.medium,
     backgroundColor: colors.surfaceMuted,
+  },
+  mediaImageLarge: {
+    height: 240,
   },
   mediaImageFallback: {
     alignItems: 'center',

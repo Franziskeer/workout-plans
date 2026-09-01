@@ -6,33 +6,13 @@ import { FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, Vi
 import { ExerciseCard } from '../components/ExerciseCard';
 import type { ExerciseCategory, ExerciseLevel } from '../models/exercise';
 import type { LibraryStackParamList } from '../navigation/types';
-import { getExercises } from '../services/exerciseService';
+import { useExerciseLibrary } from '../hooks/useExerciseLibrary';
 import { colors, fonts, radii, spacing } from '../theme/tokens';
 
-const exercises = getExercises();
 type SortOption = 'name' | 'levelAscending' | 'levelDescending';
 
-const categories: Array<'Todas' | ExerciseCategory> = [
-  'Todas',
-  ...Array.from(new Set(exercises.map((exercise) => exercise.category))).sort(),
-];
-const equipmentOptions = Array.from(new Set(exercises.map((exercise) => exercise.equipment))).sort();
 const levelOptions: ExerciseLevel[] = ['Principiante', 'Intermedio', 'Avanzado'];
 const levelOrder: Record<ExerciseLevel, number> = { Principiante: 1, Intermedio: 2, Avanzado: 3 };
-const exerciseSearchTerms = new Map(
-  exercises.map((exercise) => [exercise.id, `${exercise.name} ${exercise.focus}`.toLocaleLowerCase()]),
-);
-const exercisesBySort: Record<SortOption, typeof exercises> = {
-  name: [...exercises].sort((first, second) => first.name.localeCompare(second.name, 'es')),
-  levelAscending: [...exercises].sort((first, second) => {
-    const levelDifference = levelOrder[first.level] - levelOrder[second.level];
-    return levelDifference === 0 ? first.name.localeCompare(second.name, 'es') : levelDifference;
-  }),
-  levelDescending: [...exercises].sort((first, second) => {
-    const levelDifference = levelOrder[second.level] - levelOrder[first.level];
-    return levelDifference === 0 ? first.name.localeCompare(second.name, 'es') : levelDifference;
-  }),
-};
 
 type LibraryScreenNavigationProp = NativeStackNavigationProp<LibraryStackParamList, 'Library'>;
 
@@ -44,6 +24,7 @@ const sortLabels: Record<SortOption, string> = {
 
 export function LibraryScreen() {
   const navigation = useNavigation<LibraryScreenNavigationProp>();
+  const { exercises } = useExerciseLibrary();
   const [selectedCategory, setSelectedCategory] = useState<'Todas' | ExerciseCategory>('Todas');
   const [selectedLevel, setSelectedLevel] = useState<ExerciseLevel | null>(null);
   const [selectedEquipment, setSelectedEquipment] = useState<string | null>(null);
@@ -52,6 +33,39 @@ export function LibraryScreen() {
   const [filtersVisible, setFiltersVisible] = useState(false);
   const deferredSearch = useDeferredValue(search);
   const activeFilterCount = Number(selectedCategory !== 'Todas') + Number(selectedLevel !== null) + Number(selectedEquipment !== null);
+
+  const categories = useMemo<Array<'Todas' | ExerciseCategory>>(
+    () => ['Todas', ...Array.from(new Set(exercises.map((exercise) => exercise.category))).sort()],
+    [exercises],
+  );
+
+  const equipmentOptions = useMemo(
+    () => Array.from(new Set(exercises.map((exercise) => exercise.equipment))).sort(),
+    [exercises],
+  );
+
+  const exerciseSearchTerms = useMemo(
+    () =>
+      new Map(
+        exercises.map((exercise) => [exercise.id, `${exercise.name} ${exercise.focus}`.toLocaleLowerCase()]),
+      ),
+    [exercises],
+  );
+
+  const exercisesBySort = useMemo<Record<SortOption, typeof exercises>>(
+    () => ({
+      name: [...exercises].sort((first, second) => first.name.localeCompare(second.name, 'es')),
+      levelAscending: [...exercises].sort((first, second) => {
+        const levelDifference = levelOrder[first.level] - levelOrder[second.level];
+        return levelDifference === 0 ? first.name.localeCompare(second.name, 'es') : levelDifference;
+      }),
+      levelDescending: [...exercises].sort((first, second) => {
+        const levelDifference = levelOrder[second.level] - levelOrder[first.level];
+        return levelDifference === 0 ? first.name.localeCompare(second.name, 'es') : levelDifference;
+      }),
+    }),
+    [exercises],
+  );
 
   const filteredExercises = useMemo(() => {
     const query = deferredSearch.trim().toLocaleLowerCase();
@@ -64,7 +78,7 @@ export function LibraryScreen() {
 
       return matchesCategory && matchesLevel && matchesEquipment && matchesSearch;
     });
-  }, [deferredSearch, selectedCategory, selectedEquipment, selectedLevel, sortOption]);
+  }, [deferredSearch, exerciseSearchTerms, exercisesBySort, selectedCategory, selectedEquipment, selectedLevel, sortOption]);
 
   function resetFilters() {
     setSelectedCategory('Todas');

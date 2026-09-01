@@ -1,7 +1,6 @@
-import type { Exercise } from '../models/exercise';
-import type { Plan, PlanDay, PlanExercise } from '../models/plan';
-import { readPlanById, readPlans } from '../repositories/plansRepository';
-import { getExercises } from './exerciseService';
+import type { Exercise } from '../../models/exercise';
+import type { Plan, PlanDay, PlanExercise } from '../../models/plan';
+import { readPlanById, readPlans } from './plansRepository';
 
 export type PlanExerciseWithDetails = PlanExercise & {
   exercise: Exercise;
@@ -23,15 +22,14 @@ export function getPlanExerciseCount(plan: Plan): number {
   return plan.days.reduce((total, day) => total + day.exercises.length, 0);
 }
 
-// Los datos de un plan sólo guardan ids de ejercicio. El servicio los resuelve
-// para que las pantallas no dependan de la estructura de la biblioteca.
-export function getPlanDaysWithExercises(plan: Plan): PlanDayWithExercises[] {
-  const exercises = getExercises();
-
+export function getPlanDaysWithExercises(
+  plan: Plan,
+  catalogExercises: Exercise[],
+): PlanDayWithExercises[] {
   return plan.days.map((day) => ({
     ...day,
     exercises: day.exercises.flatMap((planExercise) => {
-      const exercise = exercises.find((item) => item.id === planExercise.exerciseId);
+      const exercise = catalogExercises.find((item) => item.id === planExercise.exerciseId);
       return exercise ? [{ ...planExercise, exercise }] : [];
     }),
   }));

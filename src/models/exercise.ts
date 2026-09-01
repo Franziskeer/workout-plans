@@ -5,7 +5,16 @@ export type ExerciseCategory =
   | 'Pliometría'
   | 'Powerlifting'
   | 'Halterofilia'
-  | 'Strongman';
+  | 'Strongman'
+  | 'Pecho'
+  | 'Espalda'
+  | 'Core'
+  | 'Brazos'
+  | 'Antebrazos'
+  | 'Piernas'
+  | 'Pantorrillas'
+  | 'Hombros'
+  | 'Cuello';
 
 export type ExerciseLevel = 'Principiante' | 'Intermedio' | 'Avanzado';
 
@@ -24,4 +33,9 @@ export type Exercise = {
   weight: string;
   caution: string;
   source: string;
+  thumbnailUrl?: string;
+  detailImageUrl?: string;
+  animationUrl?: string;
+  mediaCredit?: string;
+  mediaCreditUrl?: string;
 };

@@ -21,9 +21,11 @@ La versión actual está enfocada en:
 
 ## Funcionalidades ya implementadas
 - Pantalla de biblioteca
-- Filtros por categoría: Todas, Movilidad, Fuerza y Cardio
-- Pantalla de detalle por ejercicio
-- Estructura organizada por componentes, datos y pantallas
+- Filtros por categoría, nivel y equipamiento
+- Búsqueda y ordenación de ejercicios
+- Pantalla de detalle por ejercicio, con imágenes o animación según el dataset
+- Planes predefinidos de principiante
+- Dos bibliotecas de ejercicios intercambiables por variable de entorno
 
 ## Modelo de datos de ejercicio
 Cada ejercicio incluye:
@@ -43,22 +45,65 @@ Cada ejercicio incluye:
 
 ## Estructura del proyecto
 - App.tsx: punto de entrada de la app
-- src/components/: componentes reutilizables
-- src/data/: datos estáticos del proyecto
+- src/components/: componentes reutilizables (incl. `ExerciseDataGate`)
+- src/context/exerciseData/: provider de datos de ejercicios
+- src/data/: datos estáticos (planes)
+- src/hooks/: acceso a biblioteca y catálogo de planes
+- src/repositories/exercises/: env del dataset, factory, mappers, carga remota
+- src/repositories/plans/: lectura de planes y consultas (join con ejercicios)
+- src/services/exerciseMedia.ts: helpers de miniaturas y animaciones
 - src/screens/: pantallas principales
 - assets/: recursos visuales del proyecto
+
+### Dónde tocar para…
+- Cambiar dataset activo: `.env` → `EXPO_PUBLIC_EXERCISE_DATASET`
+- Añadir un dataset nuevo: `repositories/exercises/mappers/` + `datasetConfigs.ts`
+- Cambiar URLs de GitHub: `repositories/exercises/datasetConfigs.ts`
+- Lógica de planes: `repositories/plans/`
 
 ## Tecnologías
 - React Native
 - Expo
 - TypeScript
 
-## Créditos de la biblioteca de ejercicios
-Esta app usa datos de ejercicios procedentes de Free Exercise DB, una base pública y gratuita de ejercicios.
+## Biblioteca de ejercicios
+Los ejercicios **no se empaquetan en la app**. Al arrancar, se descargan desde GitHub y se guardan en memoria. El dataset activo se elige con una variable de entorno.
 
+Copia `.env.example` a `.env` y elige el valor:
+
+```
+EXPO_PUBLIC_EXERCISE_DATASET=free-exercise-db
+```
+
+o:
+
+```
+EXPO_PUBLIC_EXERCISE_DATASET=exercises-dataset
+```
+
+Reinicia Expo después de cambiar la variable (`npx expo start`). Los planes siguen usando ids de Free Exercise DB; si la biblioteca usa otro dataset, el catálogo de planes se descarga por separado.
+
+**Nota:** `exercises-dataset` descarga ~17 MB en cada arranque (sin caché local por ahora).
+
+Para inspeccionar el dataset alternativo en desarrollo:
+
+```
+npm run import-exercises-dataset
+```
+
+Genera un dump JSON en `scripts/exercises-dataset-dump.json` (solo herramienta de desarrollo).
+
+## Créditos de las bibliotecas de ejercicios
+
+### Free Exercise DB (por defecto)
 - Fuente: https://github.com/yuhonas/free-exercise-db
 - Licencia: Unlicense (dominio público)
-- Los datos se adaptaron para esta app y se tradujeron al español para el contenido mostrado.
+- Contenido mostrado en inglés, mapeado al modelo de la app al cargar.
+
+### Exercises Dataset (alternativo)
+- Fuente: https://github.com/hasaneyldrm/exercises-dataset
+- Datos e instrucciones: MIT
+- Miniaturas y GIFs: © Gym visual — https://gymvisual.com/ (180×180, redistribuidos en ese repositorio con permiso)
 
 ## Siguiente paso recomendado
 Ampliar la biblioteca con:

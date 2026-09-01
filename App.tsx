@@ -5,6 +5,8 @@ import { useFonts } from 'expo-font';
 import { StatusBar as RNStatusBar, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ExerciseDataGate } from './src/components/ExerciseDataGate';
+import { ExerciseDataProvider } from './src/context/exerciseData/ExerciseDataProvider';
 import { RootNavigator } from './src/navigation/RootNavigator';
 import { colors } from './src/theme/tokens';
 
@@ -37,9 +39,13 @@ export default function App() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <RNStatusBar barStyle="dark-content" backgroundColor={colors.canvas} translucent={false} />
-        <NavigationContainer theme={navigationTheme}>
-          <RootNavigator />
-        </NavigationContainer>
+        <ExerciseDataProvider>
+          <ExerciseDataGate>
+            <NavigationContainer theme={navigationTheme}>
+              <RootNavigator />
+            </NavigationContainer>
+          </ExerciseDataGate>
+        </ExerciseDataProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

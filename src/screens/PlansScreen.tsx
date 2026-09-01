@@ -3,7 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { PlanCard } from '../components/PlanCard';
 import type { PlansStackParamList } from '../navigation/types';
-import { getPlans } from '../services/planService';
+import { getPlans } from '../repositories/plans';
 import { colors, fonts, spacing } from '../theme/tokens';
 
 type PlansScreenNavigationProp = NativeStackNavigationProp<PlansStackParamList, 'Plans'>;
