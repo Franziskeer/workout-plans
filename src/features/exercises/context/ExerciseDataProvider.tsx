@@ -3,11 +3,11 @@ import {
   createExerciseRepositories,
   initializeExerciseRepositories,
 } from '../data/factory';
-import type { ExerciseRepository } from '../data/types';
+import type { ExerciseRepositories } from '../data/exerciseRepositoryUtils';
+import { collectRepositoryErrors } from '../data/exerciseRepositoryUtils';
 
 type ExerciseDataContextValue = {
-  libraryRepository: ExerciseRepository;
-  planCatalogRepository: ExerciseRepository;
+  repositories: ExerciseRepositories;
   isReady: boolean;
   isLoading: boolean;
   error: string | null;
@@ -17,7 +17,7 @@ type ExerciseDataContextValue = {
 const ExerciseDataContext = createContext<ExerciseDataContextValue | null>(null);
 
 export function ExerciseDataProvider({ children }: { children: ReactNode }) {
-  const { libraryRepository, planCatalogRepository } = useMemo(() => createExerciseRepositories(), []);
+  const repositories = useMemo(() => createExerciseRepositories(), []);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -28,18 +28,16 @@ export function ExerciseDataProvider({ children }: { children: ReactNode }) {
     async function load() {
       setIsLoading(true);
       setError(null);
-      await initializeExerciseRepositories(libraryRepository, planCatalogRepository);
+      await initializeExerciseRepositories(repositories);
 
       if (cancelled) {
         return;
       }
 
-      const libraryError = libraryRepository.error;
-      const planCatalogError =
-        planCatalogRepository === libraryRepository ? null : planCatalogRepository.error;
+      const repositoryErrors = collectRepositoryErrors(repositories);
 
-      if (libraryError || planCatalogError) {
-        setError(libraryError ?? planCatalogError ?? 'Error al cargar ejercicios');
+      if (repositoryErrors.length > 0) {
+        setError(repositoryErrors.join(' · '));
       }
 
       setIsLoading(false);
@@ -50,11 +48,10 @@ export function ExerciseDataProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [libraryRepository, planCatalogRepository, attempt]);
+  }, [repositories, attempt]);
 
   const value: ExerciseDataContextValue = {
-    libraryRepository,
-    planCatalogRepository,
+    repositories,
     isReady: !isLoading && !error,
     isLoading,
     error,

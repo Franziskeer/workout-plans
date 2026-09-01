@@ -25,7 +25,7 @@ La versión actual está enfocada en:
 - Búsqueda y ordenación de ejercicios
 - Pantalla de detalle por ejercicio, con imágenes o animación según el dataset
 - Planes predefinidos de principiante
-- Dos bibliotecas de ejercicios intercambiables por variable de entorno
+- Dos bibliotecas de ejercicios cargadas a la vez (Free Exercise DB + Exercises Dataset)
 
 ## Modelo de datos de ejercicio
 Cada ejercicio incluye:
@@ -44,22 +44,22 @@ Cada ejercicio incluye:
 - fuente
 
 ## Estructura del proyecto
-- App.tsx: punto de entrada de la app
-- src/components/: componentes reutilizables (incl. `ExerciseDataGate`)
-- src/context/exerciseData/: provider de datos de ejercicios
-- src/data/: datos estáticos (planes)
-- src/hooks/: acceso a biblioteca y catálogo de planes
-- src/repositories/exercises/: env del dataset, factory, mappers, carga remota
-- src/repositories/plans/: lectura de planes y consultas (join con ejercicios)
-- src/services/exerciseMedia.ts: helpers de miniaturas y animaciones
-- src/screens/: pantallas principales
-- assets/: recursos visuales del proyecto
+- `index.ts`: registro del componente raíz
+- `src/app/`: shell (App, navegación)
+- `src/features/exercises/`: catálogo remoto, detalle, card, provider
+- `src/features/library/`: pestaña Biblioteca (filtros y lista)
+- `src/features/plans/`: pestaña Planes (datos + UI)
+- `src/shared/theme/`: tokens de diseño
+- `assets/`: recursos visuales
 
 ### Dónde tocar para…
-- Cambiar dataset activo: `.env` → `EXPO_PUBLIC_EXERCISE_DATASET`
-- Añadir un dataset nuevo: `repositories/exercises/mappers/` + `datasetConfigs.ts`
-- Cambiar URLs de GitHub: `repositories/exercises/datasetConfigs.ts`
-- Lógica de planes: `repositories/plans/`
+- Añadir un dataset nuevo: `features/exercises/data/mappers/` + `datasetConfigs.ts`
+- Cambiar URLs de GitHub: `features/exercises/data/datasetConfigs.ts`
+- Lógica de planes: `features/plans/data/`
+
+### Dependencias entre features
+- `library` y `plans` importan desde `features/exercises` (barrel `index.ts`)
+- `exercises` no importa `library` ni `plans`
 
 ## Tecnologías
 - React Native
@@ -67,23 +67,11 @@ Cada ejercicio incluye:
 - TypeScript
 
 ## Biblioteca de ejercicios
-Los ejercicios **no se empaquetan en la app**. Al arrancar, se descargan desde GitHub y se guardan en memoria. El dataset activo se elige con una variable de entorno.
+Los ejercicios **no se empaquetan en la app**. Al arrancar, se descargan **los dos catálogos** desde GitHub en paralelo y se guardan en memoria. La biblioteca muestra todos los ejercicios de ambas fuentes.
 
-Copia `.env.example` a `.env` y elige el valor:
+Los planes pueden referenciar ejercicios de cualquier dataset. Si hace falta desambiguar (por ejemplo al mezclar ids en un mismo plan), cada ejercicio del plan admite un campo opcional `exerciseDataset`.
 
-```
-EXPO_PUBLIC_EXERCISE_DATASET=free-exercise-db
-```
-
-o:
-
-```
-EXPO_PUBLIC_EXERCISE_DATASET=exercises-dataset
-```
-
-Reinicia Expo después de cambiar la variable (`npx expo start`). Los planes siguen usando ids de Free Exercise DB; si la biblioteca usa otro dataset, el catálogo de planes se descarga por separado.
-
-**Nota:** `exercises-dataset` descarga ~17 MB en cada arranque (sin caché local por ahora).
+**Nota:** `exercises-dataset` aporta ~17 MB en cada arranque (sin caché local por ahora). Free Exercise DB aporta ~1 MB adicional.
 
 Para inspeccionar el dataset alternativo en desarrollo:
 
@@ -95,12 +83,12 @@ Genera un dump JSON en `scripts/exercises-dataset-dump.json` (solo herramienta d
 
 ## Créditos de las bibliotecas de ejercicios
 
-### Free Exercise DB (por defecto)
+### Free Exercise DB
 - Fuente: https://github.com/yuhonas/free-exercise-db
 - Licencia: Unlicense (dominio público)
 - Contenido mostrado en inglés, mapeado al modelo de la app al cargar.
 
-### Exercises Dataset (alternativo)
+### Exercises Dataset
 - Fuente: https://github.com/hasaneyldrm/exercises-dataset
 - Datos e instrucciones: MIT
 - Miniaturas y GIFs: © Gym visual — https://gymvisual.com/ (180×180, redistribuidos en ese repositorio con permiso)

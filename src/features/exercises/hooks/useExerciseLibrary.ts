@@ -1,10 +1,11 @@
+import { getAllExercises } from '../data/exerciseRepositoryUtils';
 import { useExerciseDataContext } from '../context';
 
 export function useExerciseLibrary() {
-  const { libraryRepository, isReady, isLoading, error } = useExerciseDataContext();
+  const { repositories, isReady, isLoading, error } = useExerciseDataContext();
 
   return {
-    exercises: isReady ? libraryRepository.getAll() : [],
+    exercises: isReady ? getAllExercises(repositories) : [],
     loading: isLoading,
     error,
   };

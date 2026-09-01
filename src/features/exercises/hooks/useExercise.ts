@@ -1,16 +1,15 @@
 import { useMemo } from 'react';
+import { resolveExercise } from '../data/exerciseRepositoryUtils';
 import { useExerciseDataContext } from '../context';
 
 export function useExercise(exerciseId: string) {
-  const { libraryRepository, planCatalogRepository, isReady } = useExerciseDataContext();
+  const { repositories, isReady } = useExerciseDataContext();
 
   return useMemo(() => {
     if (!isReady) {
       return undefined;
     }
 
-    return (
-      libraryRepository.getById(exerciseId) ?? planCatalogRepository.getById(exerciseId)
-    );
-  }, [exerciseId, isReady, libraryRepository, planCatalogRepository]);
+    return resolveExercise(repositories, exerciseId);
+  }, [exerciseId, isReady, repositories]);
 }

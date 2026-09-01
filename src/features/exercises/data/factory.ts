@@ -1,5 +1,6 @@
-import { EXERCISE_DATASETS, getActiveExerciseDatasetId, type ExerciseDatasetId } from './datasetEnv';
+import { ALL_EXERCISE_DATASET_IDS, type ExerciseDatasetId } from './datasetEnv';
 import { getDatasetConfig } from './datasetConfigs';
+import type { ExerciseRepositories } from './exerciseRepositoryUtils';
 import { RemoteExerciseRepository } from './remoteExerciseRepository';
 import type { ExerciseRepository } from './types';
 
@@ -7,30 +8,14 @@ export function createExerciseRepository(datasetId: ExerciseDatasetId): Exercise
   return new RemoteExerciseRepository(getDatasetConfig(datasetId));
 }
 
-export function createExerciseRepositories(): {
-  libraryRepository: ExerciseRepository;
-  planCatalogRepository: ExerciseRepository;
-} {
-  const libraryRepository = createExerciseRepository(getActiveExerciseDatasetId());
-
-  if (getActiveExerciseDatasetId() === EXERCISE_DATASETS.freeExerciseDb) {
-    return { libraryRepository, planCatalogRepository: libraryRepository };
-  }
-
-  return {
-    libraryRepository,
-    planCatalogRepository: createExerciseRepository(EXERCISE_DATASETS.freeExerciseDb),
-  };
+export function createExerciseRepositories(): ExerciseRepositories {
+  return Object.fromEntries(
+    ALL_EXERCISE_DATASET_IDS.map((datasetId) => [datasetId, createExerciseRepository(datasetId)]),
+  ) as ExerciseRepositories;
 }
 
 export async function initializeExerciseRepositories(
-  libraryRepository: ExerciseRepository,
-  planCatalogRepository: ExerciseRepository,
+  repositories: ExerciseRepositories,
 ): Promise<void> {
-  if (libraryRepository === planCatalogRepository) {
-    await libraryRepository.initialize();
-    return;
-  }
-
-  await Promise.all([libraryRepository.initialize(), planCatalogRepository.initialize()]);
+  await Promise.all(Object.values(repositories).map((repository) => repository.initialize()));
 }
