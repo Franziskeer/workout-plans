@@ -1,47 +1,45 @@
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Image, Linking, Platform, ScrollView, StyleSheet, Text, View, Pressable, StatusBar } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import type { LibraryStackParamList, PlansStackParamList } from '../../../app/navigation/types';
-import { useExercise } from '../hooks/useExercise';
-import { getExerciseMedia } from '../lib/exerciseMedia';
-import { colors, fonts, LEVEL_COLORS, radii, shadows, spacing } from '../../../shared/theme/tokens';
+import { useExercise } from '../../hooks/useExercise';
+import { getExerciseMedia } from '../../lib/exerciseMedia';
+import { colors, fonts, radii, shadows, spacing } from '../../theme/tokens';
 
-type ExerciseDetailRouteProp =
-  | RouteProp<LibraryStackParamList, 'ExerciseDetail'>
-  | RouteProp<PlansStackParamList, 'ExerciseDetail'>;
-type ExerciseDetailNavigationProp =
-  | NativeStackNavigationProp<LibraryStackParamList, 'ExerciseDetail'>
-  | NativeStackNavigationProp<PlansStackParamList, 'ExerciseDetail'>;
+type ExerciseDetailParams = {
+  exerciseId: string;
+};
 
 function MediaImage({ uri, label, large }: { uri: string; label: string; large?: boolean }) {
   const [failed, setFailed] = useState(false);
-  const imageStyle = [styles.mediaImage, large && styles.mediaImageLarge];
+  const frameStyle = [styles.mediaFrame, large && styles.mediaFrameLarge];
 
   return (
-    <View style={styles.mediaItem}>
-      {failed ? (
-        <View style={[imageStyle, styles.mediaImageFallback]}>
-          <Text style={styles.mediaFallbackText}>Imagen no disponible</Text>
-        </View>
-      ) : (
-        <Image
-          source={{ uri }}
-          style={imageStyle}
-          resizeMode={large ? 'contain' : 'cover'}
-          onError={() => setFailed(true)}
-        />
-      )}
+    <View style={[styles.mediaItem, large && styles.mediaItemLarge]}>
+      <View style={frameStyle}>
+        {failed ? (
+          <View style={[styles.mediaImageFallback, styles.mediaImageFill]}>
+            <Text style={styles.mediaFallbackText}>Imagen no disponible</Text>
+          </View>
+        ) : (
+          <Image
+            source={{ uri }}
+            style={styles.mediaImageFill}
+            resizeMode="cover"
+            onError={() => setFailed(true)}
+          />
+        )}
+      </View>
       <Text style={styles.mediaCaption}>{label}</Text>
     </View>
   );
 }
 
-export function ExerciseDetailScreen() {
-  const navigation = useNavigation<ExerciseDetailNavigationProp>();
-  const route = useRoute<ExerciseDetailRouteProp>();
-  const exercise = useExercise(route.params.exerciseId);
+export default function ExerciseDetailScreen() {
+  const router = useRouter();
+  const { exerciseId: exerciseIdParam } = useLocalSearchParams<ExerciseDetailParams>();
+  const exerciseId = Array.isArray(exerciseIdParam) ? exerciseIdParam[0] : exerciseIdParam;
+  const exercise = useExercise(exerciseId ?? '');
 
   if (!exercise) {
     return (
@@ -49,7 +47,7 @@ export function ExerciseDetailScreen() {
         <View style={styles.safeArea}>
           <Pressable
             style={({ pressed }) => [styles.backButton, pressed && styles.backButtonPressed]}
-            onPress={() => navigation.goBack()}
+            onPress={() => router.back()}
             accessibilityRole="button"
             accessibilityLabel="Volver"
           >
@@ -62,7 +60,6 @@ export function ExerciseDetailScreen() {
     );
   }
 
-  const levelColors = LEVEL_COLORS[exercise.level];
   const media = getExerciseMedia(exercise);
 
   return (
@@ -70,7 +67,7 @@ export function ExerciseDetailScreen() {
       <View style={styles.safeArea}>
         <Pressable
           style={({ pressed }) => [styles.backButton, pressed && styles.backButtonPressed]}
-          onPress={() => navigation.goBack()}
+          onPress={() => router.back()}
           accessibilityRole="button"
           accessibilityLabel="Volver"
         >
@@ -86,9 +83,6 @@ export function ExerciseDetailScreen() {
           <View style={styles.badgeRow}>
             <View style={[styles.badgePill, styles.categoryPill]}>
               <Text style={styles.categoryPillText}>{exercise.category}</Text>
-            </View>
-            <View style={[styles.badgePill, { backgroundColor: levelColors.background }]}>
-              <Text style={[styles.badgePillText, { color: levelColors.text }]}>{exercise.level}</Text>
             </View>
             <View style={[styles.badgePill, styles.equipmentPill]}>
               <Text style={styles.equipmentPillText}>{exercise.equipment}</Text>
@@ -350,14 +344,24 @@ const styles = StyleSheet.create({
   mediaItem: {
     flex: 1,
   },
-  mediaImage: {
+  mediaItemLarge: {
+    flex: 0,
     width: '100%',
-    height: 150,
+  },
+  mediaFrame: {
+    width: '100%',
+    aspectRatio: 1,
     borderRadius: radii.medium,
+    overflow: 'hidden',
     backgroundColor: colors.surfaceMuted,
   },
-  mediaImageLarge: {
-    height: 240,
+  mediaFrameLarge: {
+    maxWidth: 300,
+    alignSelf: 'center',
+  },
+  mediaImageFill: {
+    width: '100%',
+    height: '100%',
   },
   mediaImageFallback: {
     alignItems: 'center',

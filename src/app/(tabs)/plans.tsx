@@ -1,15 +1,11 @@
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { useNavigation } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { PlanCard } from './PlanCard';
-import type { PlansStackParamList } from '../../../app/navigation/types';
-import { getPlans } from '../data/planQueries';
-import { colors, fonts, spacing } from '../../../shared/theme/tokens';
+import { PlanCard } from '../../components/PlanCard';
+import { getPlans } from '../../data/plans/repository';
+import { colors, fonts, spacing } from '../../theme/tokens';
 
-type PlansScreenNavigationProp = NativeStackNavigationProp<PlansStackParamList, 'Plans'>;
-
-export function PlansScreen() {
-  const navigation = useNavigation<PlansScreenNavigationProp>();
+export default function PlansScreen() {
+  const router = useRouter();
   const plans = getPlans();
 
   return (
@@ -25,7 +21,7 @@ export function PlansScreen() {
         contentContainerStyle={styles.list}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
-          <PlanCard plan={item} onPress={() => navigation.navigate('PlanDetail', { planId: item.id })} />
+          <PlanCard plan={item} onPress={() => router.push(`/plan/${item.id}`)} />
         )}
       />
     </View>
