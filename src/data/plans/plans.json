@@ -1,0 +1,98 @@
+[
+    {
+        "id": "principiante",
+        "name": "Principiante",
+        "description": "Tres días por semana: dos salidas de carrera suave al aire libre con estiramientos, y una sesión de fuerza con peso corporal.",
+        "level": "Principiante",
+        "days": [
+            {
+                "name": "Día 1",
+                "focus": "Carrera suave + estiramientos",
+                "exercises": [
+                    {
+                        "exerciseId": "1368",
+                        "sets": "2",
+                        "reps": "10 por lado"
+                    },
+                    {
+                        "exerciseId": "0685",
+                        "sets": "1",
+                        "reps": "15-20 min al aire libre, ritmo suave"
+                    },
+                    {
+                        "exerciseId": "1377",
+                        "sets": "2",
+                        "reps": "20 seg por lado"
+                    },
+                    {
+                        "exerciseId": "1585",
+                        "sets": "2",
+                        "reps": "20 seg por lado"
+                    }
+                ]
+            },
+            {
+                "name": "Día 2",
+                "focus": "Fuerza en casa (peso corporal)",
+                "exercises": [
+                    {
+                        "exerciseId": "1685",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "0493",
+                        "sets": "3",
+                        "reps": "8-10"
+                    },
+                    {
+                        "exerciseId": "3167",
+                        "sets": "3",
+                        "reps": "12"
+                    },
+                    {
+                        "exerciseId": "3013",
+                        "sets": "3",
+                        "reps": "15"
+                    },
+                    {
+                        "exerciseId": "0464",
+                        "sets": "3",
+                        "reps": "20 seg"
+                    },
+                    {
+                        "exerciseId": "0276",
+                        "sets": "2",
+                        "reps": "10 por lado"
+                    }
+                ]
+            },
+            {
+                "name": "Día 3",
+                "focus": "Carrera suave + estiramientos",
+                "exercises": [
+                    {
+                        "exerciseId": "1368",
+                        "sets": "2",
+                        "reps": "10 por lado"
+                    },
+                    {
+                        "exerciseId": "0685",
+                        "sets": "1",
+                        "reps": "20-25 min al aire libre, ritmo suave"
+                    },
+                    {
+                        "exerciseId": "1377",
+                        "sets": "2",
+                        "reps": "20 seg por lado"
+                    },
+                    {
+                        "exerciseId": "1585",
+                        "sets": "2",
+                        "reps": "20 seg por lado"
+                    }
+                ]
+            }
+        ]
+    }
+]
