@@ -1,4 +1,4 @@
-import type { Exercise } from '../model/exercise';
+import type { Exercise } from '../models/exercise';
 
 export type ExerciseMediaItem = {
   uri: string;

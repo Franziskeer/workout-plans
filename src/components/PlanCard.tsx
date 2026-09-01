@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import type { Plan } from '../model/plan';
-import { getPlanExerciseCount } from '../data/planQueries';
-import { colors, fonts, LEVEL_COLORS, radii, shadows, spacing } from '../../../shared/theme/tokens';
+import type { Plan } from '../models/plan';
+import { getPlanExerciseCount } from '../data/plans/repository';
+import { colors, fonts, LEVEL_COLORS, radii, shadows, spacing } from '../theme/tokens';
 
 type PlanCardProps = {
   plan: Plan;

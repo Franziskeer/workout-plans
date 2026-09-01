@@ -1,4 +1,4 @@
-import type { ExerciseLevel } from '../../features/exercises/model/exercise';
+import type { ExerciseLevel } from '../models/exercise';
 
 export const colors = {
   canvas: '#F5F1EA',
