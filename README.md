@@ -23,9 +23,9 @@ La versión actual está enfocada en:
 - Pantalla de biblioteca
 - Filtros por categoría, nivel y equipamiento
 - Búsqueda y ordenación de ejercicios
-- Pantalla de detalle por ejercicio, con imágenes o animación según el dataset
+- Pantalla de detalle por ejercicio, con imágenes o animación
 - Planes predefinidos de principiante
-- Dos bibliotecas de ejercicios cargadas a la vez (Free Exercise DB + Exercises Dataset)
+- Catálogo de ejercicios empaquetado (arranque inmediato, sin red)
 
 ## Modelo de datos de ejercicio
 Cada ejercicio incluye:
@@ -44,22 +44,21 @@ Cada ejercicio incluye:
 - fuente
 
 ## Estructura del proyecto
-- `index.ts`: registro del componente raíz
-- `src/app/`: shell (App, navegación)
-- `src/features/exercises/`: catálogo remoto, detalle, card, provider
-- `src/features/library/`: pestaña Biblioteca (filtros y lista)
-- `src/features/plans/`: pestaña Planes (datos + UI)
-- `src/shared/theme/`: tokens de diseño
-- `assets/`: recursos visuales
+- Entry point: `expo-router/entry` (ver `package.json`)
+- `src/app/`: pantallas y layouts (Expo Router)
+- `src/components/`: componentes reutilizables
+- `src/hooks/`: hooks de datos y catálogo
+- `src/data/exercises/`: `repository.ts` (lectura del catálogo empaquetado)
+- `src/data/plans/`: `repository.ts` (planes locales) + `plans.json`
+- `src/models/`: tipos de dominio
+- `src/lib/`: utilidades (p. ej. media de ejercicios)
+- `src/theme/`: tokens de diseño
+- `assets/`: recursos visuales y `exercises.json` (catálogo empaquetado)
 
 ### Dónde tocar para…
-- Añadir un dataset nuevo: `features/exercises/data/mappers/` + `datasetConfigs.ts`
-- Cambiar URLs de GitHub: `features/exercises/data/datasetConfigs.ts`
-- Lógica de planes: `features/plans/data/`
-
-### Dependencias entre features
-- `library` y `plans` importan desde `features/exercises` (barrel `index.ts`)
-- `exercises` no importa `library` ni `plans`
+- Añadir una pantalla: `src/app/` (nueva ruta o tab)
+- Actualizar el catálogo de ejercicios: `npm run build:exercises` (regenera `assets/exercises.json`)
+- Lógica de planes: `src/data/plans/repository.ts`
 
 ## Tecnologías
 - React Native
@@ -67,26 +66,19 @@ Cada ejercicio incluye:
 - TypeScript
 
 ## Biblioteca de ejercicios
-Los ejercicios **no se empaquetan en la app**. Al arrancar, se descargan **los dos catálogos** desde GitHub en paralelo y se guardan en memoria. La biblioteca muestra todos los ejercicios de ambas fuentes.
+El catálogo vive en **`assets/exercises.json`**, empaquetado con la app. Al arrancar se carga en memoria de forma síncrona (sin descarga ni spinner).
 
-Los planes pueden referenciar ejercicios de cualquier dataset. Si hace falta desambiguar (por ejemplo al mezclar ids en un mismo plan), cada ejercicio del plan admite un campo opcional `exerciseDataset`.
-
-**Nota:** `exercises-dataset` aporta ~17 MB en cada arranque (sin caché local por ahora). Free Exercise DB aporta ~1 MB adicional.
-
-Para inspeccionar el dataset alternativo en desarrollo:
+Para regenerar el catálogo desde la fuente remota (solo en desarrollo):
 
 ```
-npm run import-exercises-dataset
+npm run build:exercises
 ```
 
-Genera un dump JSON en `scripts/exercises-dataset-dump.json` (solo herramienta de desarrollo).
+Las miniaturas y animaciones siguen siendo URLs remotas (GitHub); solo los metadatos van en el JSON.
+
+Los planes referencian ejercicios por `exerciseId`. La base está preparada para añadir planes personalizados con persistencia local en un paso futuro.
 
 ## Créditos de las bibliotecas de ejercicios
-
-### Free Exercise DB
-- Fuente: https://github.com/yuhonas/free-exercise-db
-- Licencia: Unlicense (dominio público)
-- Contenido mostrado en inglés, mapeado al modelo de la app al cargar.
 
 ### Exercises Dataset
 - Fuente: https://github.com/hasaneyldrm/exercises-dataset
@@ -95,7 +87,6 @@ Genera un dump JSON en `scripts/exercises-dataset-dump.json` (solo herramienta d
 
 ## Siguiente paso recomendado
 Ampliar la biblioteca con:
-1. una pantalla de rutina o plan semanal
-2. imágenes o iconos visuales por ejercicio
-3. más ejercicios y progresiones
-4. una capa de datos más rica para planificar sesiones reales
+1. planes personalizados (persistencia local)
+2. progresión y gamificación
+3. más rutinas predefinidas

@@ -22,11 +22,17 @@ Este repositorio es una app móvil de aprendizaje con React Native y Expo.
 - Usa tipos explícitos en props y datos para que el código sea más claro.
 
 ## Recomendación de arquitectura
-- Organiza el código por **features** en `src/features/` (exercises, library, plans).
-- El shell de la app (navegación, providers globales) vive en `src/app/`.
-- Tema y utilidades transversales en `src/shared/`.
-- Cada feature expone su API pública con un `index.ts`; las features de UI (`library`, `plans`) dependen de `exercises`, no al revés.
+- **Pantallas** en `src/app/` (Expo Router: cada ruta es una page).
+- **Componentes** reutilizables en `src/components/`.
+- **Hooks** en `src/hooks/`.
+- **Datos** en `src/data/` (ejercicios empaquetados en `assets/exercises.json`, planes en `src/data/plans/`).
+- **Modelos** en `src/models/`, **utilidades** en `src/lib/`, **tema** en `src/theme/`.
 - Prioriza una base simple y fácil de entender sobre una arquitectura excesiva.
+
+### Catálogo de ejercicios
+- `assets/exercises.json`: catálogo ya mapeado al modelo `Exercise` (no descargar en runtime).
+- Regenerar con `npm run build:exercises` (script en `scripts/build-exercises.mjs`).
+- `src/data/exercises/repository.ts`: lectura síncrona por id.
 
 ## Compilacion local de Android
 - Requisitos: JDK 17+ (`java -version`) y Android SDK con `platform-tools`, `platforms;android-36` y `build-tools;36.0.0` (ajustar versiones a las que imprime Gradle al configurar el proyecto).
