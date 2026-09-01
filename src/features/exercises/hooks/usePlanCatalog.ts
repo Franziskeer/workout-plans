@@ -1,10 +1,26 @@
+import { EXERCISE_DATASETS, type ExerciseDatasetId } from '../data/datasetEnv';
 import { useExerciseDataContext } from '../context';
+import type { PlanExerciseResolver } from '../../plans/data/planQueries';
 
 export function usePlanCatalog() {
-  const { planCatalogRepository, isReady, isLoading, error } = useExerciseDataContext();
+  const { libraryRepository, planCatalogRepository, isReady, isLoading, error } =
+    useExerciseDataContext();
+
+  const resolveExercise: PlanExerciseResolver = (exerciseId, exerciseDataset) => {
+    if (!isReady) {
+      return undefined;
+    }
+
+    const repository =
+      exerciseDataset === EXERCISE_DATASETS.exercisesDataset
+        ? libraryRepository
+        : planCatalogRepository;
+
+    return repository.getById(exerciseId);
+  };
 
   return {
-    exercises: isReady ? planCatalogRepository.getAll() : [],
+    resolveExercise,
     loading: isLoading,
     error,
   };

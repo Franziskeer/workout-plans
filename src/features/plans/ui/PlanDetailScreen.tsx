@@ -14,7 +14,7 @@ export function PlanDetailScreen() {
   const navigation = useNavigation<PlanDetailNavigationProp>();
   const route = useRoute<PlanDetailRouteProp>();
   const plan = getPlan(route.params.planId);
-  const { exercises: planCatalogExercises } = usePlanCatalog();
+  const { resolveExercise } = usePlanCatalog();
 
   if (!plan) {
     return (
@@ -26,7 +26,7 @@ export function PlanDetailScreen() {
   }
 
   const levelColors = LEVEL_COLORS[plan.level];
-  const planDays = getPlanDaysWithExercises(plan, planCatalogExercises);
+  const planDays = getPlanDaysWithExercises(plan, resolveExercise);
 
   return (
     <View style={styles.container}>

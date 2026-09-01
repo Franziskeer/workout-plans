@@ -412,23 +412,24 @@
         "name": "Casa y carrera para empezar",
         "description": "Tres días por semana: dos salidas de carrera suave al aire libre y una sesión de fuerza con peso corporal en casa.",
         "level": "Principiante",
+        "exerciseDataset": "exercises-dataset",
         "days": [
             {
                 "name": "Día 1",
                 "focus": "Carrera suave",
                 "exercises": [
                     {
-                        "exerciseId": "Ankle_Circles",
+                        "exerciseId": "1368",
                         "sets": "2",
                         "reps": "10 por lado"
                     },
                     {
-                        "exerciseId": "Running_Treadmill",
+                        "exerciseId": "0685",
                         "sets": "1",
                         "reps": "15-20 min al aire libre, ritmo suave"
                     },
                     {
-                        "exerciseId": "Standing_Hamstring_and_Calf_Stretch",
+                        "exerciseId": "1511",
                         "sets": "2",
                         "reps": "20 seg por lado"
                     }
@@ -439,32 +440,32 @@
                 "focus": "Fuerza en casa (peso corporal)",
                 "exercises": [
                     {
-                        "exerciseId": "Bodyweight_Squat",
+                        "exerciseId": "1685",
                         "sets": "3",
                         "reps": "12"
                     },
                     {
-                        "exerciseId": "Incline_Push-Up",
+                        "exerciseId": "0493",
                         "sets": "3",
                         "reps": "8-10"
                     },
                     {
-                        "exerciseId": "Bodyweight_Mid_Row",
+                        "exerciseId": "3167",
                         "sets": "3",
                         "reps": "12"
                     },
                     {
-                        "exerciseId": "Butt_Lift_Bridge",
+                        "exerciseId": "3013",
                         "sets": "3",
                         "reps": "15"
                     },
                     {
-                        "exerciseId": "Plank",
+                        "exerciseId": "0464",
                         "sets": "3",
                         "reps": "20 seg"
                     },
                     {
-                        "exerciseId": "Dead_Bug",
+                        "exerciseId": "0276",
                         "sets": "2",
                         "reps": "10 por lado"
                     }
@@ -475,17 +476,17 @@
                 "focus": "Carrera suave",
                 "exercises": [
                     {
-                        "exerciseId": "Ankle_Circles",
+                        "exerciseId": "1368",
                         "sets": "2",
                         "reps": "10 por lado"
                     },
                     {
-                        "exerciseId": "Running_Treadmill",
+                        "exerciseId": "0685",
                         "sets": "1",
                         "reps": "20-25 min al aire libre, ritmo suave"
                     },
                     {
-                        "exerciseId": "Calf_Stretch_Hands_Against_Wall",
+                        "exerciseId": "1377",
                         "sets": "2",
                         "reps": "20 seg por lado"
                     }
